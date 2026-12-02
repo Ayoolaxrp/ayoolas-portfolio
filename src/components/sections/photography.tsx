@@ -7,6 +7,7 @@ import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/anim/reveal";
+import { cn } from "@/lib/utils";
 import { Portrait } from "./portrait";
 import { SectionIntro } from "./section-intro";
 
@@ -143,6 +144,8 @@ export const Photography: React.FC = () => {
           <figure
             aria-roledescription={multiple ? "carousel" : undefined}
             aria-label="Photography"
+            // One photo: a portrait-sized frame, not a wide strip with empty sides.
+            className={multiple ? undefined : "mx-auto max-w-xl"}
           >
             <div
               ref={frameRef}
@@ -152,7 +155,11 @@ export const Photography: React.FC = () => {
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerUp}
-              className="relative aspect-[3/4] touch-pan-y md:aspect-auto md:h-[80svh] md:max-h-[56rem] md:min-h-[26rem] select-none overflow-hidden rounded-lg border border-border-default bg-surface outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
+              className={cn(
+                "relative aspect-[3/4] touch-pan-y select-none overflow-hidden rounded-lg border border-border-default bg-surface outline-none focus-visible:ring-2 focus-visible:ring-border-strong",
+                multiple &&
+                  "md:aspect-auto md:h-[80svh] md:max-h-[56rem] md:min-h-[26rem]",
+              )}
             >
               <motion.div className="flex h-full" style={{ x }}>
                 {PHOTOS.map((photo, i) => (

@@ -1,6 +1,6 @@
 /* ============================================================================
  * Elion: Design Tokens (CSS variables)
- * Source of truth: TOKENS.md in /elion-website/docs.
+ * This file is the source of truth (the old elion-website docs were removed).
  * Every value used in components lives here. No hardcoded values in components.
  * Supports both light and dark modes with theme persistence.
  * ============================================================================ */
@@ -48,11 +48,11 @@
   --accent-primary-border: rgba(16, 185, 129, 0.32);
 
   /* --------------------------------------------------------------------------
-   * Accent: Soft Blue secondary (TOKENS §1.5)
+   * Accent secondary: aliased to the primary so the site has one accent hue
    * ------------------------------------------------------------------------ */
-  --accent-secondary: #3b82f6;
-  --accent-secondary-hover: #60a5fa;
-  --accent-secondary-soft: rgba(59, 130, 246, 0.12);
+  --accent-secondary: var(--accent-primary);
+  --accent-secondary-hover: var(--accent-primary-hover);
+  --accent-secondary-soft: var(--accent-primary-soft);
 
   /* --------------------------------------------------------------------------
    * Status: semantic (TOKENS §1.6)
@@ -133,11 +133,11 @@
   --accent-primary-border: rgba(5, 150, 105, 0.32);
 
   /* --------------------------------------------------------------------------
-   * Accent: Soft Blue secondary (Light)
+   * Accent secondary (Light): aliased to the primary, one accent hue
    * ------------------------------------------------------------------------ */
-  --accent-secondary: #2563eb;
-  --accent-secondary-hover: #1d4ed8;
-  --accent-secondary-soft: rgba(37, 99, 235, 0.12);
+  --accent-secondary: var(--accent-primary);
+  --accent-secondary-hover: var(--accent-primary-hover);
+  --accent-secondary-soft: var(--accent-primary-soft);
 
   /* --------------------------------------------------------------------------
    * Status: semantic (Light)
