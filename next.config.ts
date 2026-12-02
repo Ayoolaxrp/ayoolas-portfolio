@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   // Set BASE_PATH=/elion-app before build to deploy under a subpath on
   // GitHub Pages. Local dev/builds leave it unset.
   basePath: process.env.BASE_PATH || "",
+  // Exposed to the client: next/image with unoptimized: true does not add basePath.
+  env: { NEXT_PUBLIC_BASE_PATH: process.env.BASE_PATH || "" },
   assetPrefix: process.env.BASE_PATH || "",
 
   // Performance optimizations
