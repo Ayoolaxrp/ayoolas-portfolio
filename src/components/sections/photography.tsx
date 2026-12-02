@@ -1,92 +1,218 @@
+"use client";
+
 import * as React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { animate, motion, useMotionValue, useReducedMotion } from "framer-motion";
 
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/anim/reveal";
-import { Parallax } from "@/components/anim/parallax";
 import { Portrait } from "./portrait";
 import { SectionIntro } from "./section-intro";
 
-/** Profile image source: the professional portrait lives at this path. */
-const PORTRAIT_SRC = "/images/portrait.jpg";
+/**
+ * The stills in the filmstrip. Add real photos to public/images/photography/
+ * and list them here; the counter, arrows and swipe switch on by themselves
+ * once there is more than one.
+ */
+const PHOTOS: ReadonlyArray<{ src: string; alt: string }> = [
+  {
+    src: "/images/portrait.jpg",
+    alt: "Professional portrait of Awodeyi Ayoolamikun",
+  },
+];
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Apple's scroll-deceleration projection: where a flick would come to rest. */
+const project = (velocity: number, rate = 0.998) =>
+  ((velocity / 1000) * rate) / (1 - rate);
+
+/** Soft edge: the further past the end, the less the strip follows. */
+const rubberband = (overshoot: number, size: number) =>
+  (overshoot * size * 0.55) / (size + 0.55 * Math.abs(overshoot));
 
 /**
- * Photography: a cinematic interlude, Chapter 02. The portrait is treated
- * like a film still: large, offset-framed, gently parallaxed, with an
- * editorial serif caption. The frame stays composed even while the
- * placeholder is showing, so the section reads as intentional the moment a
- * real photo is added.
+ * Photography, Chapter 02: a filmstrip. One frame at a time, with a counter,
+ * arrow keys when focused, buttons, and swipe that tracks the finger 1:1 and
+ * hands its speed to a critically damped spring on release.
  */
-export const Photography: React.FC = () => (
-  <Section id="portrait" variant="subtle" spacing="cinematic">
-    <Container>
-      <SectionIntro
-        index="02"
-        label="The portrait"
-        title={
-          <>
-            A face behind{" "}
-            <span className="text-serif-display-italic text-gradient">
-              the systems.
-            </span>
-          </>
-        }
-        lede="The work has a name. Before the craft and the case studies, a pause to meet the person: one frame, framed like a still from the film."
-      />
+export const Photography: React.FC = () => {
+  const reduceMotion = useReducedMotion();
+  const frameRef = React.useRef<HTMLDivElement>(null);
+  const drag = React.useRef<{ startX: number; startOffset: number } | null>(
+    null,
+  );
+  const [index, setIndex] = React.useState(0);
+  const x = useMotionValue(0);
+  const count = PHOTOS.length;
+  const multiple = count > 1;
 
-      <div className="grid grid-cols-1 items-center gap-16 md:grid-cols-12 md:gap-8">
-        {/* Editorial caption column */}
-        <div className="md:col-span-5">
-          <Reveal>
-            <div className="flex flex-col gap-6">
-              <p className="text-body-lg text-text-secondary reading-width">
-                This is the person behind the craft: the engineer, the founder,
-                and the one who ships the work you see on this site.
-              </p>
-              <p className="text-serif-display-italic text-2xl text-text-secondary">
-                &ldquo;Craft is a person, not a process.&rdquo;
-              </p>
+  const width = () => frameRef.current?.clientWidth ?? 1;
+
+  const goTo = React.useCallback(
+    (next: number, velocity = 0) => {
+      const clamped = Math.max(0, Math.min(count - 1, next));
+      setIndex(clamped);
+      const target = -clamped * (frameRef.current?.clientWidth ?? 1);
+      if (reduceMotion) x.set(target);
+      else
+        animate(x, target, {
+          type: "spring",
+          bounce: 0,
+          duration: 0.45,
+          velocity,
+        });
+    },
+    [count, reduceMotion, x],
+  );
+
+  // Keep the current frame aligned when the layout width changes.
+  React.useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => x.set(-index * el.clientWidth));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [index, x]);
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(index + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goTo(index - 1);
+    }
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!multiple || drag.current) return; // ignore a second finger
+    x.stop();
+    drag.current = { startX: event.clientX, startOffset: x.get() };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const onPointerMove = (event: React.PointerEvent) => {
+    if (!drag.current) return;
+    const w = width();
+    const min = -(count - 1) * w;
+    let next = drag.current.startOffset + (event.clientX - drag.current.startX);
+    if (next > 0) next = rubberband(next, w);
+    else if (next < min) next = min - rubberband(min - next, w);
+    x.set(next);
+  };
+
+  const onPointerUp = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    const velocity = x.getVelocity();
+    const landing = Math.round(-(x.get() + project(velocity)) / width());
+    // One frame per flick, however hard the throw.
+    goTo(Math.max(index - 1, Math.min(index + 1, landing)), velocity);
+  };
+
+  return (
+    <Section id="portrait" variant="subtle" spacing="cinematic">
+      <Container>
+        <SectionIntro
+          index="02"
+          label="The portrait"
+          title={
+            <>
+              A face behind{" "}
+              <span className="text-serif-display-italic">the systems.</span>
+            </>
+          }
+          lede="The work has a name. Before the craft and the case studies, a pause to meet the person: one frame, framed like a still from the film."
+        />
+
+        <Reveal>
+          <div className="mb-12 grid gap-6 md:grid-cols-12">
+            <p className="text-body-lg text-text-secondary reading-width md:col-span-7">
+              This is the person behind the craft: the engineer, the founder,
+              and the one who ships the work you see on this site.
+            </p>
+            <p className="text-serif-display-italic text-2xl text-text-secondary md:col-span-5">
+              &ldquo;Craft is a person, not a process.&rdquo;
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <figure
+            aria-roledescription={multiple ? "carousel" : undefined}
+            aria-label="Photography"
+          >
+            <div
+              ref={frameRef}
+              tabIndex={multiple ? 0 : undefined}
+              onKeyDown={multiple ? onKeyDown : undefined}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+              className="relative aspect-[3/4] touch-pan-y md:aspect-auto md:h-[80svh] md:max-h-[56rem] md:min-h-[26rem] select-none overflow-hidden rounded-lg border border-border-default bg-surface outline-none focus-visible:ring-2 focus-visible:ring-border-strong"
+            >
+              <motion.div className="flex h-full" style={{ x }}>
+                {PHOTOS.map((photo, i) => (
+                  <div
+                    key={photo.src}
+                    className="relative h-full w-full shrink-0"
+                    aria-hidden={i !== index}
+                    aria-roledescription={multiple ? "slide" : undefined}
+                  >
+                    <Portrait
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="[&_img]:!object-contain"
+                    />
+                  </div>
+                ))}
+              </motion.div>
             </div>
-          </Reveal>
-        </div>
 
-        {/* Film still */}
-        <div className="md:col-span-7">
-          <Reveal delay={0.1}>
-            <Parallax amount={28}>
-              <div className="relative mx-auto max-w-xl">
-                {/* Offset frame: layered depth behind the image */}
-                <div
-                  aria-hidden
-                  className="absolute -inset-4 translate-x-5 translate-y-5 rounded-lg border border-border-subtle"
-                />
-                {/* Soft glow behind the frame */}
-                <div
-                  aria-hidden
-                  className="absolute inset-0 -z-10 scale-110 rounded-full bg-accent/10 blur-3xl"
-                />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-border-default bg-surface shadow-xl md:aspect-[4/4.6]">
-                  <Portrait
-                    src={PORTRAIT_SRC}
-                    alt="Professional portrait of Awodeyi Ayoolamikun"
-                  />
-                </div>
-                {/* Mono caption: the still's description */}
-                <div className="mt-6 flex items-center justify-between gap-4 border-t border-border-subtle pt-4">
-                  <p className="font-mono text-caption uppercase tracking-[0.18em] text-text-tertiary">
-                    Fig. 01
-                  </p>
-                  <p className="font-mono text-caption uppercase tracking-[0.18em] text-text-tertiary">
-                    Awodeyi Ayoolamikun · 2026
-                  </p>
-                </div>
+            <figcaption className="mt-6 flex items-center justify-between gap-4 border-t border-border-subtle pt-4">
+              <p
+                className="font-mono text-caption uppercase tabular-nums tracking-[0.18em] text-text-tertiary"
+                aria-live="polite"
+              >
+                Fig. {pad(index + 1)}
+                {multiple && ` / ${pad(count)}`}
+              </p>
+              <div className="flex items-center gap-4">
+                <p className="font-mono text-caption uppercase tracking-[0.18em] text-text-tertiary">
+                  Awodeyi Ayoolamikun · 2026
+                </p>
+                {multiple && (
+                  <div className="flex gap-1">
+                    <button
+                      type="button"
+                      onClick={() => goTo(index - 1)}
+                      disabled={index === 0}
+                      aria-label="Previous photo"
+                      className="grid size-11 place-items-center rounded-md text-text-secondary transition-[color,scale] duration-150 ease-out hover:text-text-primary active:scale-[0.97] disabled:opacity-30"
+                    >
+                      <ChevronLeft className="size-5" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goTo(index + 1)}
+                      disabled={index === count - 1}
+                      aria-label="Next photo"
+                      className="grid size-11 place-items-center rounded-md text-text-secondary transition-[color,scale] duration-150 ease-out hover:text-text-primary active:scale-[0.97] disabled:opacity-30"
+                    >
+                      <ChevronRight className="size-5" aria-hidden />
+                    </button>
+                  </div>
+                )}
               </div>
-            </Parallax>
-          </Reveal>
-        </div>
-      </div>
-    </Container>
-  </Section>
-);
+            </figcaption>
+          </figure>
+        </Reveal>
+      </Container>
+    </Section>
+  );
+};
 
 Photography.displayName = "Photography";
