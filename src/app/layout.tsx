@@ -13,6 +13,7 @@ import { ScrollProgress } from "@/components/anim/scroll-progress";
 import { CommandPalette } from "@/components/anim/command-palette";
 import { AnimatedFavicon } from "@/components/anim/animated-favicon";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import { asset } from "@/lib/utils";
 
 import {
   DEFAULT_METADATA,
@@ -127,9 +128,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: asset("/favicon.svg"),
+    shortcut: asset("/favicon.svg"),
+    apple: asset("/favicon.svg"),
   },
 };
 

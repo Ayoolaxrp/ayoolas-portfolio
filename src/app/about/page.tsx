@@ -12,7 +12,7 @@ import { AchievementsGrid } from "@/components/sections/achievements-grid";
 import { CertificatesGrid } from "@/components/sections/certificates-grid";
 import { InterestsGrid } from "@/components/sections/interests-grid";
 import { CTAStrip } from "@/components/ui/cta-strip";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 import {
   CERTIFICATES,
   EDUCATION,
@@ -239,7 +239,7 @@ export default function AboutPage() {
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                              src={item.brand.src}
+                              src={asset(item.brand.src)}
                               alt=""
                               loading="lazy"
                               className="size-full object-contain"

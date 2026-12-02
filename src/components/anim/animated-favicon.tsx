@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { asset } from "@/lib/utils";
+
 /**
  * AnimatedFavicon: animates the favicon with a subtle pulse/rotation
  * when the page is loading or has focus. Respects reduced motion.
@@ -51,7 +53,7 @@ export const AnimatedFavicon: React.FC = () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       // Restore original favicon
-      favicon.href = "/favicon.svg";
+      favicon.href = asset("/favicon.svg");
     };
   }, []);
 

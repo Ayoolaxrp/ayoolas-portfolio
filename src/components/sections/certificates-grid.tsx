@@ -4,14 +4,14 @@ import * as React from "react";
 import { Award, Download, Expand, X } from "lucide-react";
 import Image from "next/image";
 
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 import { stopSmoothScroll, startSmoothScroll } from "@/lib/scroll";
 import type { Certificate } from "@/lib/about";
 
 /* ----------------------------------------------------------------------------
  * CertificateImage: renders the certificate preview, falling back to an
  * elegant placeholder while the real asset is still missing.
- * Uses next/image to handle basePath correctly for GitHub Pages subpath deployment.
+ * The src goes through asset(): next/image does not add basePath on this static export.
  * -------------------------------------------------------------------------- */
 
 const CertificateImage: React.FC<{
@@ -48,7 +48,7 @@ const CertificateImage: React.FC<{
   return (
     <div className={cn("relative aspect-[4/3] w-full overflow-hidden", className)}>
       <Image
-        src={certificate.image}
+        src={asset(certificate.image)}
         alt={certificate.alt}
         fill
         loading="lazy"
@@ -155,7 +155,7 @@ const LightboxPreview: React.FC<{ certificate: Certificate }> = ({
 
   return (
     <Image
-      src={certificate.image}
+      src={asset(certificate.image)}
       alt={certificate.alt}
       onError={() => setImageFailed(true)}
       className="max-h-[70vh] w-auto max-w-full rounded-md border border-border-default object-contain shadow-lg"

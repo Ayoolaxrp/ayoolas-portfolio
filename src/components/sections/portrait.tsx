@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 export interface PortraitProps {
   /** Path to the portrait image. */
@@ -16,7 +16,7 @@ export interface PortraitProps {
  * Portrait: the actual profile photo. Shows a styled placeholder until the
  * image at `src` loads successfully, then fades it in. If the file is missing,
  * the placeholder stays (no broken-image icon).
- * Uses next/image to handle basePath correctly for GitHub Pages subpath deployment.
+ * The src goes through asset(): next/image does not add basePath on this static export.
  */
 export const Portrait: React.FC<PortraitProps> = ({ src, alt, className }) => {
   const [loaded, setLoaded] = React.useState(false);
@@ -38,10 +38,10 @@ export const Portrait: React.FC<PortraitProps> = ({ src, alt, className }) => {
         </span>
       </div>
 
-      {/* The real photo, layered above the fallback. Uses next/image for basePath handling. */}
+      {/* The real photo, layered above the fallback. */}
       <div className="relative h-full w-full">
         <Image
-          src={src}
+          src={asset(src)}
           alt={alt}
           fill
           priority

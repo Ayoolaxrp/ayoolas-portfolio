@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { Reveal } from "@/components/anim/reveal";
-import { cn } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 import { ACHIEVEMENTS } from "@/lib/about";
 
 const CATEGORY_META: Record<string, { label: string }> = {
@@ -57,7 +57,7 @@ export const AchievementsGrid: React.FC = () => {
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={achievement.brand.src}
+                        src={asset(achievement.brand.src)}
                         alt=""
                         loading="lazy"
                         className="size-full object-contain"

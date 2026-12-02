@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { SITE_NAME } from "@/config/site.config";
+import { asset } from "@/lib/utils";
 
 type Phase = "idle" | "in" | "out" | "done";
 
@@ -58,7 +59,7 @@ export const Preloader: React.FC = () => {
       window.clearInterval(faviconInterval);
       // Restore favicon
       if (faviconRef.current) {
-        faviconRef.current.href = "/favicon.svg";
+        faviconRef.current.href = asset("/favicon.svg");
       }
     };
   }, [phase]);
