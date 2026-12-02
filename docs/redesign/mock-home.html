@@ -131,6 +131,8 @@ section{scroll-margin-top:24px}
 .row{display:grid;gap:8px;padding-block:20px 4px}
 @media (min-width:900px){.row{grid-template-columns:4fr 6fr 2fr;gap:32px;align-items:baseline;padding-block:28px 0}}
 .row b{font-weight:600;letter-spacing:-.01em}
+.row b a{display:inline-block;padding-block:10px;margin-block:-10px;text-decoration:none}
+@media (hover:hover) and (pointer:fine){.row b a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}}
 .row p{color:var(--ink-2)}
 .row .mono{display:block;margin-top:4px}
 @media (min-width:900px){.row .end{text-align:right}}
@@ -242,17 +244,17 @@ footer{border-top:1px solid var(--line);padding-block:32px 48px;color:var(--ink-
       <div class="also">
         <h3>Also built</h3>
         <div class="row">
-          <b>Cold Email Automation</b>
+          <b><a href="#">Cold Email Automation</a></b>
           <p>An n8n workflow that personalises and sends cold email, with unsubscribe headers and a suppression list built in.</p>
           <div class="end"><span class="status mono">Runs locally</span><span class="mono">n8n, Docker, SQLite</span></div>
         </div>
         <div class="row">
-          <b>RBAC and multi-tenant demo</b>
+          <b><a href="#">RBAC and multi-tenant demo</a></b>
           <p>Three layers of access control on one Postgres database, with Row Level Security as the final check.</p>
           <div class="end"><span class="status mono">Demo</span><span class="mono">Next.js 16, Supabase</span></div>
         </div>
         <div class="row">
-          <b>Babcock Investors Club website</b>
+          <b><a href="#">Babcock Investors Club website</a></b>
           <p>An eight page static site for a student club, tuned so it holds up on small phones.</p>
           <div class="end"><a class="link" href="https://github.com/Ayoolaxrp/BIC-Website">Source on GitHub</a><span class="mono">HTML, CSS, JavaScript</span></div>
         </div>
