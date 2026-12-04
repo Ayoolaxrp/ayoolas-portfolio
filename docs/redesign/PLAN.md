@@ -47,18 +47,18 @@ Cut: the four "What I build" cards (they repeat the projects; "Trading" has no p
 
 ## What I need from you
 
-1. Degree: the repo says B.Sc. Software Engineering with a Data Science minor. Right, or Computer Science?
-2. Elion: start year (about page says "Now", timeline says 2026). Is "AI automation agency in Nigeria" right?
-3. Links, one answer per project (the mock calls nothing "live" yet). Elion: elion-sooty.vercel.app answers but its repo is a private dashboard; is it the public site? Ideas & Adherents: ideasandadherents.com gave 404 (www would not connect) on 2 Dec. Babcock Investors Club: the Vercel link gives 404. Gadget Cartel: no deployed URL. Cold Email and RBAC: private repos; the LinkedIn audit says each needs a cleaned public copy. Which links go on the site?
-4. Real numbers you can stand behind: Elion clients or projects shipped, people using Ideas & Adherents, leads the pipeline has run, emails sent through the cold email flow. Say "none yet" if there are none. Nothing gets made up.
-5. Lead Generation platform: the LinkedIn audit says its copy was written without checking source and it names a client. Rewrite from the real repo and feature it, or leave it off?
-6. Ingenuity HR: the site says Paused, but the repo deploys to ingenuityhrm.com and was pushed 28 Nov. Real status, and can it be shown?
-7. Real builds missing from the site (US & Co Client Desk, ODIN, Wellspring Foundation, statement converter): which can be named, and in what words?
-8. Trading and Pine Script: is there a project behind it, or do I cut it?
-9. Photos: 3 to 5 more originals; stills for Cold Email, RBAC and Elion; a clean production-build still for Gadget Cartel (the current one shows the Next.js dev badge).
-10. List "Personal Portfolio" as a project? The LinkedIn audit said no.
-11. Light first? Nav without Home and Contact?
-12. PR #1: merge first (merging deploys), or rebuild over it? The redesign replaces its hover list and filmstrip.
+1. Degree: the repo says B.Sc. Software Engineering with a Data Science minor. Right, or Computer Science? software is right 
+2. Elion: start year (about page says "Now", timeline says 2026). Is "AI automation agency in Nigeria" right? yeh started this year in July and it is an agency 
+3. Links, one answer per project (the mock calls nothing "live" yet). Elion: elion-sooty.vercel.app answers but its repo is a private dashboard; is it the public site? Ideas & Adherents: ideasandadherents.com gave 404 (www would not connect) on 2 Dec. Babcock Investors Club: the Vercel link gives 404. Gadget Cartel: no deployed URL. Cold Email and RBAC: private repos; the LinkedIn audit says each needs a cleaned public copy. Which links go on the site?elion-sooty.vercel.app is the elion website the vercel url of it and just do what you need to update all those details and find the proper working links for each 
+4. Real numbers you can stand behind: Elion clients or projects shipped, people using Ideas & Adherents, leads the pipeline has run, emails sent through the cold email flow. Say "none yet" if there are none. Nothing gets made up.none 
+5. Lead Generation platform: the LinkedIn audit says its copy was written without checking source and it names a client. Rewrite from the real repo and feature it, or leave it off? rewrite the repo 
+6. Ingenuity HR: the site says Paused, but the repo deploys to ingenuityhrm.com and was pushed 28 Nov. Real status, and can it be shown? real status can be shown 
+7. Real builds missing from the site (US & Co Client Desk, ODIN, Wellspring Foundation, statement converter): which can be named, and in what words?only wellsprings 
+8. Trading and Pine Script: is there a project behind it, or do I cut it? my crypto trading bot that i never got to finishing 
+9. Photos: 3 to 5 more originals; stills for Cold Email, RBAC and Elion; a clean production-build still for Gadget Cartel (the current one shows the Next.js dev badge).you can make the featured images better 
+10. List "Personal Portfolio" as a project? The LinkedIn audit said no.no then 
+11. Light first? Nav without Home and Contact? yes 
+12. PR #1: merge first (merging deploys), or rebuild over it? The redesign replaces its hover list and filmstrip.replace 
 
 ## Build steps
 
